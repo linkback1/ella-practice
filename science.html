@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ella's Science Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  button{min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  *{box-sizing:border-box}
+  :root{
+    color-scheme:light dark;
+    --bg:#e8f4fb; --bg2:#d9edf8; --card:#ffffff; --ink:#17324a; --muted:#527089;
+    --line:#c7ddeb; --green:#178a4c; --green-bg:#dff6e7; --blue:#1473b8; --blue-bg:#e0f0fc;
+    --purple:#7551b8; --purple-bg:#ece5fb; --sun:#f5b91e; --good:#137a43; --good-bg:#dcf5e4;
+    --try:#b84a2b; --try-bg:#fde7df; --choice:#f4f9fc; --shadow:0 4px 0 rgba(23,50,74,.08);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#101e2c; --bg2:#0c1824; --card:#1a2d40; --ink:#edf6fd; --muted:#aac2d5;
+      --line:#31495f; --green:#5ed394; --green-bg:#173a2a; --blue:#6db9ef; --blue-bg:#17344c;
+      --purple:#b99bf0; --purple-bg:#2c2547; --sun:#ffd34d; --good:#6fe0a2; --good-bg:#163a2a;
+      --try:#ffb09a; --try-bg:#47261f; --choice:#21374c; --shadow:0 4px 0 rgba(0,0,0,.25);
+    }
+  }
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+  body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);
+    font-family:"Nunito",system-ui,sans-serif;font-size:19px;line-height:1.45}
+  main{width:100%;max-width:880px;margin:0 auto;padding:22px 16px 56px}
+  h1,h2{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.05;margin:0}
+  .hello{text-align:center;padding:14px 4px 6px}
+  .hello h1{font-size:clamp(2.2rem,8vw,3.6rem);letter-spacing:-.01em}
+  .hello h1 .sci{color:var(--blue)}
+  .hello p{font-size:1.15rem;font-weight:800;color:var(--muted);margin:10px auto 0;max-width:32rem}
+  .scene{display:block;width:min(100%,520px);height:auto;margin:6px auto 0}
+  /* score bar */
+  .scorebar{position:sticky;top:10px;z-index:20;background:var(--card);border:2px solid var(--line);
+    border-radius:22px;box-shadow:var(--shadow);padding:12px 16px;margin:18px 0 14px}
+  .score-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;justify-content:space-between}
+  .stars{font-family:"Baloo 2",sans-serif;font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:8px}
+  .stars svg{width:30px;height:30px;flex:none}
+  .count{font-weight:900;color:var(--muted)}
+  .track{height:14px;border-radius:99px;background:var(--choice);border:2px solid var(--line);overflow:hidden;margin-top:10px}
+  .fill{height:100%;width:0;background:var(--sun);border-radius:99px;transition:width .35s ease}
+  .jump{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 8px}
+  .jump a{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:99px;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.05rem;text-decoration:none;
+    border:2px solid currentColor;background:var(--card)}
+  .jump a:nth-child(1){color:var(--green)} .jump a:nth-child(2){color:var(--blue)} .jump a:nth-child(3){color:var(--purple)}
+  section{margin-top:38px;scroll-margin-top:110px}
+  .sec-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .badge{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;flex:none}
+  .badge svg{width:44px;height:44px}
+  .s1 .badge{background:var(--green-bg)} .s2 .badge{background:var(--blue-bg)} .s3 .badge{background:var(--purple-bg)}
+  .sec-head h2{font-size:clamp(1.8rem,6vw,2.5rem)}
+  .s1 h2{color:var(--green)} .s2 h2{color:var(--blue)} .s3 h2{color:var(--purple)}
+  .sec-head .sub{width:100%;font-weight:800;color:var(--muted);margin:2px 0 0}
+  .review{border-radius:22px;padding:18px 20px;margin:16px 0 20px;border:2px dashed var(--line);background:var(--card)}
+  .review h3{font-family:"Baloo 2",sans-serif;margin:0 0 8px;font-size:1.2rem}
+  .review ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+  @media(min-width:640px){.review ul{grid-template-columns:1fr 1fr;gap:8px 22px}}
+  .review li{font-weight:800;padding-left:26px;position:relative}
+  .review li::before{content:"";position:absolute;left:2px;top:.45em;width:11px;height:11px;border-radius:50%;background:var(--sun)}
+  .q{background:var(--card);border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+    padding:20px;margin:0 0 18px}
+  .qnum{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--muted);font-size:1rem}
+  .q p.question{font-size:1.35rem;font-weight:900;line-height:1.3;margin:4px 0 16px}
+  .choices{display:grid;gap:12px}
+  @media(min-width:640px){.choices{grid-template-columns:1fr 1fr}}
+  .choice{display:flex;align-items:center;gap:13px;width:100%;min-height:68px;text-align:left;
+    padding:12px 16px;border-radius:18px;border:3px solid var(--line);background:var(--choice);
+    color:var(--ink);font:inherit;font-weight:900;font-size:1.12rem;cursor:pointer;transition:border-color .15s,background .15s}
+  .choice:hover:not(:disabled),.choice:focus-visible{border-color:var(--blue);outline:none}
+  .choice:disabled{cursor:default;opacity:1}
+  .letter{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:var(--card);border:2px solid var(--line);font-family:"Baloo 2",sans-serif;font-weight:800}
+  .choice.correct{background:var(--good-bg);border-color:var(--good)}
+  .choice.correct .letter{background:var(--good);border-color:var(--good);color:#fff}
+  .choice.wrong{background:var(--try-bg);border-color:var(--try)}
+  .choice.wrong .letter{background:var(--try);border-color:var(--try);color:#fff}
+  .choice.dim{opacity:.55}
+  .feedback{display:none;margin-top:16px;border-radius:16px;padding:14px 17px;font-weight:800;font-size:1.08rem}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--good-bg);color:var(--ink)}
+  .feedback.try{background:var(--try-bg);color:var(--ink)}
+  .feedback strong{font-family:"Baloo 2",sans-serif;font-size:1.2rem;display:block}
+  .feedback.good strong{color:var(--good)} .feedback.try strong{color:var(--try)}
+  .redo,.big-btn{font-family:"Baloo 2",sans-serif;font-weight:800;cursor:pointer;border-radius:99px}
+  .redo{min-height:56px;padding:10px 24px;font-size:1.1rem;background:var(--card);color:var(--ink);
+    border:3px solid var(--line)}
+  .redo:hover{border-color:var(--blue)}
+  .sec-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:4px}
+  .sec-score{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.15rem;color:var(--muted)}
+  .finish{text-align:center;background:var(--card);border:3px solid var(--sun);border-radius:28px;
+    padding:30px 20px;margin-top:44px;box-shadow:var(--shadow)}
+  .finish h2{font-size:clamp(1.8rem,6vw,2.4rem)}
+  .finish p{font-weight:800;color:var(--muted);font-size:1.12rem;max-width:30rem;margin:10px auto 20px}
+  .star-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;min-height:34px}
+  .star-row svg{width:32px;height:32px}
+  .big-btn{min-height:64px;padding:12px 34px;font-size:1.3rem;background:var(--blue);color:#fff;border:none}
+  @media (prefers-color-scheme:dark){.big-btn{color:#0c1824}}
+  .pop{animation:pop .35s ease}
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hello">
+    <!-- Little science scene, drawn by hand -->
+    <svg class="scene" viewBox="0 0 520 150" role="img" aria-label="A sun, a cloud, a tree, and a frog">
+      <circle cx="70" cy="52" r="30" fill="#f5b91e"/>
+      <g stroke="#f5b91e" stroke-width="6" stroke-linecap="round">
+        <path d="M70 6v10M70 88v10M24 52h10M106 52h10M38 20l7 7M95 77l7 7M102 20l-7 7M45 77l-7 7"/>
+      </g>
+      <circle cx="60" cy="48" r="3.5" fill="#17324a"/><circle cx="80" cy="48" r="3.5" fill="#17324a"/>
+      <path d="M60 60q10 8 20 0" fill="none" stroke="#17324a" stroke-width="3.5" stroke-linecap="round"/>
+      <g fill="#ffffff" opacity=".95">
+        <ellipse cx="190" cy="46" rx="42" ry="20"/><ellipse cx="168" cy="56" rx="30" ry="16"/><ellipse cx="216" cy="56" rx="30" ry="16"/>
+      </g>
+      <g stroke="#1473b8" stroke-width="5" stroke-linecap="round">
+        <path d="M168 82l-4 12M192 82l-4 12M216 82l-4 12"/>
+      </g>
+      <rect x="292" y="82" width="14" height="52" rx="6" fill="#8a5a33"/>
+      <circle cx="299" cy="52" r="38" fill="#2e9e5b"/><circle cx="268" cy="72" r="24" fill="#38b56b"/><circle cx="330" cy="72" r="24" fill="#258a4e"/>
+      <circle cx="284" cy="48" r="5" fill="#e34a3c"/><circle cx="316" cy="66" r="5" fill="#e34a3c"/><circle cx="302" cy="32" r="5" fill="#e34a3c"/>
+      <ellipse cx="425" cy="132" rx="58" ry="10" fill="#7cc3e8"/>
+      <ellipse cx="425" cy="112" rx="34" ry="24" fill="#3cb56e"/>
+      <circle cx="408" cy="90" r="11" fill="#3cb56e"/><circle cx="442" cy="90" r="11" fill="#3cb56e"/>
+      <circle cx="408" cy="90" r="6.5" fill="#fff"/><circle cx="442" cy="90" r="6.5" fill="#fff"/>
+      <circle cx="408" cy="91" r="3.2" fill="#17324a"/><circle cx="442" cy="91" r="3.2" fill="#17324a"/>
+      <path d="M408 112q17 12 34 0" fill="none" stroke="#17324a" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="396" cy="108" r="5" fill="#f2a0a0" opacity=".8"/><circle cx="454" cy="108" r="5" fill="#f2a0a0" opacity=".8"/>
+      <path d="M20 140h480" stroke="#2e9e5b" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+    </svg>
+    <h1>Hi, Ella!<br>Let's do <span class="sci">science</span></h1>
+    <p>18 questions about plants, animals, the sky, and magnets. Tap an answer and earn a star for every one you get right!</p>
+  </header>
+
+  <div class="scorebar" aria-live="polite">
+    <div class="score-row">
+      <span class="stars" id="starCount"></span>
+      <span class="count" id="doneCount"></span>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <nav class="jump" aria-label="Sections">
+    <a href="#living">1 · Living Things</a>
+    <a href="#sky">2 · Earth &amp; Sky</a>
+    <a href="#matter">3 · Matter &amp; Motion</a>
+  </nav>
+
+  <div id="sections"></div>
+
+  <div class="finish">
+    <div class="star-row" id="starRow" aria-hidden="true"></div>
+    <h2 id="finishTitle">You can do it, Ella!</h2>
+    <p id="finishText">Finish all 18 questions to see how many stars you earned.</p>
+    <button class="big-btn" id="tryAgain" type="button">Try Again</button>
+  </div>
+</main>
+
+<script>
+var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7l-6.3 3.4 1.3-7L1.8 9.2l7.1-.9z" fill="#f5b91e" stroke="#d99a06" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+
+var ICONS = {
+  leaf: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 6C22 6 9 15 8 32c0 3 1 6 2 8 2-1 4-3 6-5C13 36 13 40 14 42c14 1 26-12 26-36z" fill="#2e9e5b"/><path d="M12 38C18 26 27 17 37 11" fill="none" stroke="#dff6e7" stroke-width="3" stroke-linecap="round"/></svg>',
+  sky: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="17" r="9" fill="#f5b91e"/><g stroke="#f5b91e" stroke-width="3.4" stroke-linecap="round"><path d="M17 2v4M2 17h4M6 6l3 3M28 6l-3 3"/></g><path d="M14 42h22a8 8 0 0 0 1-16 12 12 0 0 0-22 3 8 8 0 0 0-1 13z" fill="#6db9ef"/></svg>',
+  magnet: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h11v18a3 3 0 0 0 6 0V6h11v18a14 14 0 0 1-28 0z" fill="#e34a3c"/><rect x="10" y="6" width="11" height="9" fill="#cfdbe6"/><rect x="27" y="6" width="11" height="9" fill="#cfdbe6"/></svg>'
+};
+
+var SECTIONS = [
+  {
+    id: "living", cls: "s1", icon: "leaf", title: "Living Things",
+    sub: "Plants and animals",
+    review: [
+      "Living things grow and need food and water.",
+      "Plants need sunlight and water.",
+      "Roots drink water from the soil.",
+      "Animals need food, water, and shelter."
+    ],
+    questions: [
+      { q: "Which one is a living thing?", choices: ["rock","tree","chair","car"], answer: 1,
+        why: "A tree grows and needs water and sunlight." },
+      { q: "What do plants need to grow?", choices: ["sunlight and water","toys","candy","shoes"], answer: 0,
+        why: "Sunlight and water help plants grow big and green." },
+      { q: "Which part of the plant takes in water from the soil?", choices: ["flower","leaf","roots","stem"], answer: 2,
+        why: "The roots are under the soil, and they drink the water." },
+      { q: "A baby frog is called a…", choices: ["puppy","tadpole","chick","cub"], answer: 1,
+        why: "A tadpole swims in the water, then grows legs and becomes a frog." },
+      { q: "Which animal lives in water?", choices: ["dog","bird","fish","cat"], answer: 2,
+        why: "A fish lives and breathes in the water." },
+      { q: "What do animals need to live?", choices: ["food, water, and shelter","TV","books","cars"], answer: 0,
+        why: "Food, water, and a safe place to live keep animals healthy." }
+    ]
+  },
+  {
+    id: "sky", cls: "s2", icon: "sky", title: "Earth & Sky",
+    sub: "Seasons, weather, and the sun",
+    review: [
+      "Winter is cold and snowy.",
+      "At night we see the moon and stars.",
+      "Rain falls from clouds. The sun gives light and heat.",
+      "A thermometer tells how hot or cold it is."
+    ],
+    questions: [
+      { q: "Which season is the coldest, with snow?", choices: ["summer","spring","winter","fall"], answer: 2,
+        why: "Winter is the coldest season, and snow can fall." },
+      { q: "What do we see in the sky at night?", choices: ["the moon and stars","rainbows","the sun","kites"], answer: 0,
+        why: "When it gets dark, the moon and stars come out." },
+      { q: "Which tool tells us how hot or cold it is?", choices: ["ruler","thermometer","clock","spoon"], answer: 1,
+        why: "A thermometer shows the temperature." },
+      { q: "Rain falls from…", choices: ["trees","clouds","the moon","mountains"], answer: 1,
+        why: "Clouds are made of tiny drops of water that fall as rain." },
+      { q: "In fall, leaves on many trees…", choices: ["turn colors and fall down","grow bigger","turn into flowers","freeze solid"], answer: 0,
+        why: "In fall, leaves turn red, orange, and yellow, then fall down." },
+      { q: "The sun gives us…", choices: ["light and heat","rain","snow","nighttime"], answer: 0,
+        why: "The sun makes our days bright and warm." }
+    ]
+  },
+  {
+    id: "matter", cls: "s3", icon: "magnet", title: "Matter & Motion",
+    sub: "Floating, magnets, and pushes",
+    review: [
+      "Some things float and some sink.",
+      "Magnets stick to metal.",
+      "Ice is frozen water. Milk and juice are liquids.",
+      "We use our ears to hear."
+    ],
+    questions: [
+      { q: "Which one will float in water?", choices: ["rock","wooden block","coin","metal spoon"], answer: 1,
+        why: "Wood is light, so a wooden block floats on top." },
+      { q: "A magnet will stick to…", choices: ["paper","wood","a metal paper clip","plastic"], answer: 2,
+        why: "Magnets stick to metal, like a paper clip." },
+      { q: "Ice is water that is…", choices: ["hot","frozen solid","dry","a gas"], answer: 1,
+        why: "When water gets very cold, it freezes into ice." },
+      { q: "To make a swing go higher, you give it a…", choices: ["push","nap","snack","song"], answer: 0,
+        why: "A push makes things move." },
+      { q: "Which one is a liquid?", choices: ["ice","milk","rock","wood"], answer: 1,
+        why: "Milk is a liquid — you can pour it into a cup." },
+      { q: "Which sense do you use to hear a bell ring?", choices: ["sight","smell","hearing","taste"], answer: 2,
+        why: "Your ears do the hearing." }
+    ]
+  }
+];
+
+var PRAISE = ["Great job, Ella!", "You got it!", "Yes! That's right!", "Super scientist!", "Way to go, Ella!"];
+var letters = ["A","B","C","D"];
+var state = SECTIONS.map(function(s){ return s.questions.map(function(){ return null; }); });
+var total = SECTIONS.reduce(function(n,s){ return n + s.questions.length; }, 0);
+
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+var wrap = document.getElementById("sections");
+
+SECTIONS.forEach(function(sec, si){
+  var section = el("section", sec.cls);
+  section.id = sec.id;
+
+  var head = el("div", "sec-head");
+  var badge = el("div", "badge"); badge.innerHTML = ICONS[sec.icon];
+  head.appendChild(badge);
+  head.appendChild(el("h2", null, (si + 1) + ". " + sec.title));
+  head.appendChild(el("p", "sub", sec.sub + " · 6 questions"));
+  section.appendChild(head);
+
+  var review = el("div", "review");
+  review.appendChild(el("h3", null, "Quick review — read this first!"));
+  var ul = el("ul");
+  sec.review.forEach(function(f){ ul.appendChild(el("li", null, f)); });
+  review.appendChild(ul);
+  section.appendChild(review);
+
+  var qWrap = el("div");
+  qWrap.id = "qs-" + si;
+  section.appendChild(qWrap);
+
+  var foot = el("div", "sec-foot");
+  var score = el("span", "sec-score"); score.id = "score-" + si;
+  var redo = el("button", "redo", "Redo this part");
+  redo.type = "button";
+  redo.addEventListener("click", function(){
+    state[si] = sec.questions.map(function(){ return null; });
+    renderQuestions(si); updateScore();
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  foot.appendChild(score); foot.appendChild(redo);
+  section.appendChild(foot);
+  wrap.appendChild(section);
+});
+
+function renderQuestions(si){
+  var sec = SECTIONS[si];
+  var qWrap = document.getElementById("qs-" + si);
+  qWrap.innerHTML = "";
+  sec.questions.forEach(function(item, qi){
+    var card = el("div", "q");
+    card.appendChild(el("div", "qnum", "Question " + (qi + 1) + " of 6"));
+    card.appendChild(el("p", "question", item.q));
+    var choices = el("div", "choices");
+    var feedback = el("div", "feedback");
+    feedback.setAttribute("aria-live", "polite");
+
+    item.choices.forEach(function(choice, ci){
+      var btn = el("button", "choice");
+      btn.type = "button";
+      btn.appendChild(el("span", "letter", letters[ci]));
+      btn.appendChild(el("span", null, choice));
+      btn.addEventListener("click", function(){
+        if (state[si][qi] !== null) return;
+        state[si][qi] = ci;
+        var right = ci === item.answer;
+        Array.prototype.forEach.call(choices.children, function(b, bi){
+          b.disabled = true;
+          if (bi === item.answer) b.classList.add("correct");
+          else if (bi === ci) b.classList.add("wrong");
+          else b.classList.add("dim");
+        });
+        feedback.className = "feedback show " + (right ? "good" : "try");
+        feedback.innerHTML = "";
+        feedback.appendChild(el("strong", null,
+          right ? PRAISE[(si * 6 + qi) % PRAISE.length] + "  ★" : "Good try, Ella!"));
+        feedback.appendChild(document.createTextNode(
+          (right ? "" : "The answer is " + letters[item.answer] + " — " + item.choices[item.answer] + ". ") + item.why));
+        updateScore();
+      });
+      choices.appendChild(btn);
+    });
+
+    card.appendChild(choices);
+    card.appendChild(feedback);
+    qWrap.appendChild(card);
+  });
+}
+
+function updateScore(){
+  var done = 0, right = 0;
+  SECTIONS.forEach(function(sec, si){
+    var sDone = 0, sRight = 0;
+    sec.questions.forEach(function(item, qi){
+      if (state[si][qi] !== null){ sDone++; if (state[si][qi] === item.answer) sRight++; }
+    });
+    done += sDone; right += sRight;
+    document.getElementById("score-" + si).textContent =
+      sDone === 0 ? "0 of 6 done" :
+      sec.title + ": " + sRight + " of 6 stars" + (sDone < 6 ? " · " + sDone + " done" : "");
+  });
+
+  var starCount = document.getElementById("starCount");
+  starCount.innerHTML = STAR;
+  var n = el("span", null, right + (right === 1 ? " star" : " stars"));
+  n.className = "pop";
+  starCount.appendChild(n);
+  document.getElementById("doneCount").textContent = done + " of " + total + " done";
+  document.getElementById("fill").style.width = (done / total * 100) + "%";
+
+  var row = document.getElementById("starRow");
+  row.innerHTML = "";
+  for (var i = 0; i < right; i++) row.innerHTML += STAR;
+
+  var title = document.getElementById("finishTitle");
+  var text = document.getElementById("finishText");
+  if (done === total){
+    title.textContent = right === total ? "WOW, Ella! All 18 stars!" :
+      right >= 14 ? "Amazing work, Ella!" :
+      right >= 9 ? "Great science work, Ella!" : "You finished, Ella!";
+    text.textContent = "You earned " + right + " of 18 stars. Tap Try Again to play one more time!";
+  } else if (done > 0){
+    title.textContent = "Keep going, Ella!";
+    text.textContent = (total - done) + " more question" + (total - done === 1 ? "" : "s") + " to go. You have " + right + " star" + (right === 1 ? "" : "s") + " so far!";
+  } else {
+    title.textContent = "You can do it, Ella!";
+    text.textContent = "Finish all 18 questions to see how many stars you earned.";
+  }
+}
+
+document.getElementById("tryAgain").addEventListener("click", function(){
+  state = SECTIONS.map(function(s){ return s.questions.map(function(){ return null; }); });
+  SECTIONS.forEach(function(_, si){ renderQuestions(si); });
+  updateScore();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+SECTIONS.forEach(function(_, si){ renderQuestions(si); });
+updateScore();
+</script>
+</body>
+</html>

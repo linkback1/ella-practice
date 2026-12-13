@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ella's Beacon Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  button { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#dff1fb; --bg2:#bfe6f7; --card:#ffffff; --ink:#18334d; --muted:#527089;
+    --blue:#1479b8; --blue-soft:#e3f2fb; --coral:#e85d4a; --coral-soft:#fdeae6;
+    --sun:#f5b921; --sun-soft:#fff3cf; --green:#1d8a5f; --green-soft:#dff4e9;
+    --line:#c8dfec; --choice:#f4f9fc; --choice-hover:#e7f3fa;
+    --shadow:0 4px 0 rgba(24,51,77,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#102636; --bg2:#0b1c2b; --card:#18334a; --ink:#eef7fc; --muted:#a9c4d6;
+      --blue:#62b7e6; --blue-soft:#1d425e; --coral:#ff8b78; --coral-soft:#4a2c2c;
+      --sun:#ffd25e; --sun-soft:#4a3d16; --green:#5ed3a2; --green-soft:#173d30;
+      --line:#2b506c; --choice:#1e3d56; --choice-hover:#264b68;
+      --shadow:0 4px 0 rgba(0,0,0,.25);
+    }
+  }
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Nunito", ui-rounded, system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 88% -40px, var(--sun-soft) 0 120px, transparent 121px),
+      linear-gradient(180deg, var(--bg) 0, var(--bg2) 340px, var(--bg) 341px);
+    background-color:var(--bg);
+    font-size:19px; line-height:1.45;
+  }
+  main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+  h1,h2,h3{font-family:"Baloo 2","Nunito",system-ui,sans-serif;line-height:1.08;margin:0}
+  /* ---------- hero ---------- */
+  .hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 4px 6px}
+  .hero-text{flex:1 1 280px;min-width:0}
+  .hero h1{font-size:clamp(36px,8vw,54px);font-weight:800;letter-spacing:-.01em}
+  .hero h1 .shine{color:var(--coral)}
+  .hero p{font-size:21px;font-weight:700;color:var(--muted);margin:10px 0 0;max-width:34ch}
+  .lighthouse{flex:0 0 auto;width:clamp(110px,28vw,170px);height:auto}
+  .how{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+  .how span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:900;font-size:17px}
+  .how b{color:var(--coral)}
+  /* ---------- round toggle ---------- */
+  .round-picker{margin:20px 0 4px}
+  .round-label{font-family:"Baloo 2",sans-serif;font-size:24px;font-weight:800;margin:0 4px 10px}
+  .round-toggle{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .round-btn{
+    appearance:none;cursor:pointer;color:var(--ink);background:var(--card);
+    border:3px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    font-family:"Baloo 2",sans-serif;font-size:28px;font-weight:800;line-height:1.1;
+    padding:16px 10px;min-height:78px;
+  }
+  .round-btn small{display:block;font-family:"Nunito",sans-serif;font-size:15px;font-weight:900;color:var(--muted);margin-top:2px}
+  .round-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .round-btn.active small{color:#dff1fb}
+  @media (prefers-color-scheme: dark){ .round-btn.active{color:#12293c} .round-btn.active small{color:#1d425e} }
+  .round-btn:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+  .round-btn:active{transform:scale(.98)}
+  /* ---------- score bar ---------- */
+  .scorebar{
+    position:sticky;top:10px;z-index:20;margin:18px 0 8px;
+    background:var(--card);border:2px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);padding:12px 16px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .stars-count{display:flex;align-items:center;gap:8px;font-family:"Baloo 2",sans-serif;font-size:26px;font-weight:800;white-space:nowrap}
+  .stars-count svg{width:32px;height:32px}
+  .stars-count small{font-family:"Nunito",sans-serif;font-size:15px;font-weight:900;color:var(--muted)}
+  .track{flex:1 1 160px;height:18px;background:var(--blue-soft);border-radius:999px;overflow:hidden;border:2px solid var(--line)}
+  .fill{height:100%;width:0%;background:repeating-linear-gradient(-45deg,var(--sun) 0 14px,#f8c94c 14px 28px);border-radius:999px;transition:width .45s ease}
+  .answered{font-weight:900;font-size:16px;color:var(--muted);white-space:nowrap}
+  .jump{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+  .jump a{
+    flex:1 1 150px;text-align:center;text-decoration:none;color:var(--ink);
+    font-family:"Baloo 2",sans-serif;font-size:23px;font-weight:800;
+    padding:14px 10px;border-radius:20px;border:3px solid var(--line);background:var(--card);
+    box-shadow:var(--shadow);min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .jump a svg{width:28px;height:28px;flex:0 0 auto}
+  .jump a.reading{border-color:var(--coral)}
+  .jump a.math{border-color:var(--blue)}
+  /* ---------- sections ---------- */
+  section{margin-top:44px;scroll-margin-top:110px}
+  .sec-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .sec-head .badge{
+    width:62px;height:62px;border-radius:20px;display:grid;place-items:center;flex:0 0 auto;
+  }
+  .sec-head .badge svg{width:38px;height:38px}
+  .reading .badge{background:var(--coral-soft)} .math .badge{background:var(--blue-soft)}
+  .sec-head h2{font-size:clamp(34px,7vw,46px);font-weight:800}
+  .sec-head .count{font-weight:900;color:var(--muted);font-size:17px}
+  .review{
+    margin-top:16px;background:var(--sun-soft);border:3px dashed var(--sun);
+    border-radius:24px;padding:18px 20px 14px;
+  }
+  .review h3{font-size:24px;font-weight:800;margin-bottom:8px}
+  .review ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .review li{font-size:20px;font-weight:700;display:flex;gap:10px;align-items:baseline}
+  .review li::before{content:"★";color:var(--sun);font-size:18px;flex:0 0 auto}
+  .review b{font-weight:900}
+  /* ---------- questions ---------- */
+  .q{
+    background:var(--card);border:2px solid var(--line);border-radius:28px;
+    box-shadow:var(--shadow);padding:22px 20px;margin-top:20px;
+  }
+  .q-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .q-num{
+    width:44px;height:44px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    font-family:"Baloo 2",sans-serif;font-size:22px;font-weight:800;color:#fff;background:var(--coral);
+  }
+  .math .q-num{background:var(--blue)}
+  @media (prefers-color-scheme: dark){ .q-num{color:#12293c} }
+  .q-star{margin-left:auto;width:34px;height:34px;opacity:.18;transition:opacity .3s, transform .3s}
+  .q.got-it .q-star{opacity:1;transform:scale(1.15) rotate(12deg)}
+  .story{
+    background:var(--blue-soft);border-radius:18px;padding:16px 18px;
+    font-size:23px;font-weight:800;line-height:1.55;margin:0 0 14px;
+  }
+  .q-text{font-size:25px;font-weight:900;line-height:1.4;margin:0 0 16px;overflow-wrap:break-word}
+  .q-text .big{font-size:34px;font-family:"Baloo 2",sans-serif;letter-spacing:.01em}
+  .visual{display:flex;justify-content:center;padding:4px 0 16px}
+  .visual svg{width:150px;height:150px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .choices.wide{grid-template-columns:1fr}
+  @media (max-width:430px){ .choices{grid-template-columns:1fr} .choices.short{grid-template-columns:1fr 1fr} }
+  .choice{
+    appearance:none;text-align:left;cursor:pointer;color:var(--ink);
+    font-family:"Nunito",sans-serif;font-size:23px;font-weight:900;line-height:1.25;
+    background:var(--choice);border:3px solid var(--line);border-radius:20px;
+    padding:14px 16px;min-height:72px;display:flex;align-items:center;gap:12px;
+    transition:background .15s,border-color .15s,transform .1s;overflow-wrap:break-word;
+  }
+  .choice:hover:not(:disabled){background:var(--choice-hover);border-color:var(--blue)}
+  .choice:active:not(:disabled){transform:scale(.98)}
+  .choice:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+  .choice .letter{
+    width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--card);border:2px solid var(--line);
+    font-family:"Baloo 2",sans-serif;font-size:19px;font-weight:800;color:var(--muted);
+  }
+  .choice:disabled{cursor:default;opacity:.55}
+  .choice.correct{opacity:1;background:var(--green-soft);border-color:var(--green)}
+  .choice.correct .letter{background:var(--green);border-color:var(--green);color:#fff}
+  .choice.picked-wrong{opacity:1;background:var(--coral-soft);border-color:var(--coral)}
+  .choice.picked-wrong .letter{background:var(--coral);border-color:var(--coral);color:#fff}
+  .feedback{display:none;margin-top:16px;border-radius:18px;padding:16px 18px;font-size:21px;font-weight:800;line-height:1.45}
+  .feedback.show{display:block;animation:pop .35s ease}
+  .feedback.yay{background:var(--green-soft)}
+  .feedback.try{background:var(--sun-soft)}
+  .feedback .head{font-family:"Baloo 2",sans-serif;font-size:25px;font-weight:800;display:block}
+  @keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+  /* ---------- finish ---------- */
+  .finish{
+    margin-top:52px;background:var(--card);border:3px solid var(--sun);border-radius:32px;
+    box-shadow:var(--shadow);padding:32px 22px;text-align:center;
+  }
+  .finish h2{font-size:clamp(32px,7vw,44px);font-weight:800}
+  .star-row{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:18px auto 6px;max-width:520px}
+  .star-row svg{width:34px;height:34px;opacity:.16}
+  .star-row svg.on{opacity:1}
+  .finish .score-big{font-family:"Baloo 2",sans-serif;font-size:30px;font-weight:800;margin-top:10px}
+  .finish p{font-size:21px;font-weight:700;color:var(--muted);margin:8px auto 0;max-width:38ch}
+  .parts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+  .parts div{background:var(--choice);border:2px solid var(--line);border-radius:20px;padding:14px 22px;font-weight:900;font-size:19px;min-width:160px}
+  .parts b{display:block;font-family:"Baloo 2",sans-serif;font-size:30px}
+  .again{
+    margin-top:26px;cursor:pointer;border:0;border-radius:999px;
+    background:var(--coral);color:#fff;font-family:"Baloo 2",sans-serif;
+    font-size:26px;font-weight:800;padding:16px 38px;min-height:70px;
+    box-shadow:0 5px 0 rgba(24,51,77,.22);
+  }
+  .again:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(24,51,77,.22)}
+  .again:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+  .note{text-align:center;color:var(--muted);font-weight:700;font-size:15px;margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Hi, Ella!<br>Ready to <span class="shine">shine?</span></h1>
+      <p>This is your Beacon practice. Read each question, take your time, and tap your answer.</p>
+    </div>
+    <svg class="lighthouse" viewBox="0 0 200 230" role="img" aria-label="A red and white lighthouse shining its light">
+      <polygon points="100,38 6,8 6,66" fill="#ffd25e" opacity=".65"/>
+      <polygon points="100,38 194,8 194,66" fill="#ffd25e" opacity=".65"/>
+      <circle cx="100" cy="38" r="17" fill="#f5b921"/>
+      <circle cx="100" cy="38" r="10" fill="#ffe9a8"/>
+      <rect x="78" y="18" width="44" height="40" rx="6" fill="none" stroke="#18334d" stroke-width="5"/>
+      <path d="M74 20 L100 2 L126 20 Z" fill="#e85d4a"/>
+      <rect x="70" y="58" width="60" height="10" rx="5" fill="#18334d"/>
+      <path d="M76 68 L124 68 L132 196 L68 196 Z" fill="#ffffff"/>
+      <path d="M73.5 100 L126.5 100 L129 132 L71 132 Z" fill="#e85d4a"/>
+      <path d="M69.8 164 L130.2 164 L132 196 L68 196 Z" fill="#e85d4a"/>
+      <rect x="90" y="168" width="20" height="28" rx="10" fill="#18334d"/>
+      <circle cx="100" cy="84" r="7" fill="#1479b8"/>
+      <circle cx="100" cy="148" r="7" fill="#1479b8"/>
+      <path d="M14 210 q18-14 36 0 t36 0 t36 0 t36 0 t36 0" fill="none" stroke="#1479b8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M32 226 q18-14 36 0 t36 0 t36 0 t36 0" fill="none" stroke="#62b7e6" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+  </header>
+
+  <div class="how" aria-label="How it works">
+    <span><b>1</b>&nbsp; Read it</span>
+    <span><b>2</b>&nbsp; Think</span>
+    <span><b>3</b>&nbsp; Tap your answer</span>
+    <span>★&nbsp; Earn a star!</span>
+  </div>
+
+  <div class="round-picker">
+    <div class="round-label">Pick your test</div>
+    <div class="round-toggle" role="group" aria-label="Pick Round 1 or Round 2">
+      <button type="button" class="round-btn" id="round1Btn" data-round="1" aria-pressed="false">Round 1<small>the first test</small></button>
+      <button type="button" class="round-btn active" id="round2Btn" data-round="2" aria-pressed="true">Round 2<small>the new test</small></button>
+    </div>
+  </div>
+
+  <div class="scorebar" aria-live="polite">
+    <div class="stars-count">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z" fill="#f5b921" stroke="#d99a06" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <span id="starCount">0</span><small>stars</small>
+    </div>
+    <div class="track" role="progressbar" aria-label="Questions done" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+    <div class="answered" id="answered">0 of 22 done</div>
+  </div>
+
+  <nav class="jump" aria-label="Pick a part">
+    <a class="reading" href="#reading">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C9.5 3.2 6 2.7 3 3.2v15c3-.5 6.5 0 9 1.8 2.5-1.8 6-2.3 9-1.8v-15c-3-.5-6.5 0-9 1.8z" fill="none" stroke="#e85d4a" stroke-width="2" stroke-linejoin="round"/><path d="M12 5v15" stroke="#e85d4a" stroke-width="2"/></svg>
+      Reading
+    </a>
+    <a class="math" href="#math">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1479b8" stroke-width="2.4" stroke-linecap="round"><path d="M5 5v8M1.5 9h7M16 9h7M3 17.5h6M3 21h6M16.5 15.5l5 6M21.5 15.5l-5 6"/></svg>
+      Math
+    </a>
+  </nav>
+
+  <section class="reading" id="reading">
+    <div class="sec-head">
+      <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C9.5 3.2 6 2.7 3 3.2v15c3-.5 6.5 0 9 1.8 2.5-1.8 6-2.3 9-1.8v-15c-3-.5-6.5 0-9 1.8z" fill="none" stroke="#e85d4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 5v15" stroke="#e85d4a" stroke-width="1.8"/></svg></div>
+      <div><h2>Reading</h2><div class="count">10 questions</div></div>
+    </div>
+    <div class="review" id="readingReview">
+      <h3>Quick review first!</h3>
+      <ul>
+        <li><span><b>Letter sounds:</b> s says “sss,” like <b>sun</b>. sh says “shhh,” like <b>fish</b>.</span></li>
+        <li><span><b>Rhyming words</b> sound the same at the end: <b>cat, hat, bat</b>.</span></li>
+        <li><span><b>Sight words</b> to know fast: <b>the, is, my, she, has</b>.</span></li>
+        <li><span>A sentence starts with a <b>capital letter</b> and ends with a <b>period</b>.</span></li>
+      </ul>
+    </div>
+    <div id="readingQs"></div>
+  </section>
+
+  <section class="math" id="math">
+    <div class="sec-head">
+      <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1479b8" stroke-width="2.2" stroke-linecap="round"><path d="M5 4v8M1.5 8h7M16 8h7M3 16.5h6M3 20h6M16.5 14.5l5 6M21.5 14.5l-5 6"/></svg></div>
+      <div><h2>Math</h2><div class="count">12 questions</div></div>
+    </div>
+    <div class="review" id="mathReview">
+      <h3>Quick review first!</h3>
+      <ul>
+        <li><span><b>Count on:</b> start at the big number, then count up. 7 + 3 → 8, 9, <b>10</b>!</span></li>
+        <li><span><b>Tens and ones:</b> 46 is <b>4 tens</b> and <b>6 ones</b>.</span></li>
+        <li><span><b>Shapes:</b> a triangle has <b>3 sides</b>. A square has <b>4 sides</b>.</span></li>
+        <li><span><b>Count by 5s:</b> 5, 10, 15, 20, 25…</span></li>
+      </ul>
+    </div>
+    <div id="mathQs"></div>
+  </section>
+
+  <div class="finish" id="finish">
+    <h2 id="finishTitle">Your stars</h2>
+    <div class="star-row" id="starRow" aria-hidden="true"></div>
+    <div class="score-big" id="scoreBig">0 stars so far</div>
+    <p id="finishMsg">Answer the questions and watch your stars light up, Ella!</p>
+    <div class="parts">
+      <div>Reading<b id="readingScore">0 / 10</b></div>
+      <div>Math<b id="mathScore">0 / 12</b></div>
+    </div>
+    <button class="again" id="againBtn" type="button">Try again ↻</button>
+  </div>
+
+  <p class="note">Beacon-style practice for 1st grade · Reading and Math · Take your time — there is no timer.</p>
+</main>
+
+<script>
+var STORY = "Ben has a red bike. He rides it to the park. He sees his friend Mia there.";
+
+var READING = [
+  { q:'Which word starts with the same sound as “sun”?', choices:["sock","map","pig","top"], answer:0,
+    why:"Sun and sock both start with the s sound." },
+  { q:'Which word rhymes with “cat”?', choices:["dog","hat","cup","bed"], answer:1,
+    why:"Cat and hat sound the same at the end — at!" },
+  { q:'Read the sentence: “She ___ my friend.” Which word fits?', choices:["is","are","go","the"], answer:0,
+    why:"“She is my friend.” That sounds just right." },
+  { q:'Which word has the short “a” sound, like “apple”?', choices:["cake","map","rain","car"], answer:1,
+    why:"Map has the short a sound: a-a-apple, m-a-p." },
+  { q:'Which word ends with the same sound as “fish”?', choices:["dish","pig","sun","cake"], answer:0,
+    why:"Fish and dish both end with the sh sound." },
+  { story:STORY, q:"Where does Ben ride his bike?", choices:["to school","to the park","to the store","home"], answer:1, wide:true,
+    why:"The story says, “He rides it to the park.”" },
+  { story:STORY, q:"What color is Ben’s bike?", choices:["blue","green","red","black"], answer:2,
+    why:"The story says Ben has a red bike." },
+  { q:'Which word is the opposite of “big”?', choices:["tall","small","fast","happy"], answer:1,
+    why:"Big and small are opposites." },
+  { q:'Which word starts with the letters “st”?', choices:["top","star","sun","pig"], answer:1,
+    why:"Star starts with s and t: st-ar." },
+  { q:"Which sentence is written correctly?", choices:["the dog runs.","The dog runs.","The dog runs","the Dog runs."], answer:1, wide:true,
+    why:"A sentence starts with a capital letter and ends with a period." }
+];
+
+var MATH = [
+  { q:'<span class="big">7 + 5 = ?</span>', choices:["11","12","13","10"], answer:1, short:true,
+    why:"Count on from 7: 8, 9, 10, 11, 12." },
+  { q:'<span class="big">13 − 4 = ?</span>', choices:["8","9","10","17"], answer:1, short:true,
+    why:"Count back from 13: 12, 11, 10, 9." },
+  { q:"What number comes right after 29?", choices:["28","30","39","20"], answer:1, short:true,
+    why:"Count up: 27, 28, 29, 30. A new ten!" },
+  { q:"The number 46 has…", choices:["4 ones and 6 tens","4 tens and 6 ones","46 tens","6 tens and 4 ones"], answer:1, wide:true,
+    why:"The 4 is in the tens place, and the 6 is in the ones place." },
+  { q:"Which number is bigger?", choices:["38","83","They are the same"], answer:1, wide:true,
+    why:"Look at the tens first. 8 tens is more than 3 tens, so 83 is bigger." },
+  { q:"Sam has 8 marbles. He gets 4 more. How many marbles does Sam have now?", choices:["11","12","13","4"], answer:1, short:true,
+    why:"Count on from 8: 9, 10, 11, 12." },
+  { q:"There are 15 apples. Ella eats 6. How many apples are left?", choices:["8","9","10","21"], answer:1, short:true,
+    why:"Count back from 15: 14, 13, 12, 11, 10, 9." },
+  { q:'<span class="big">6 + ___ = 11</span><br>What number goes in the blank?', choices:["4","5","6","17"], answer:1, short:true,
+    why:"Count on from 6 to 11: 7, 8, 9, 10, 11. That is 5 more." },
+  { q:"How many sides does a triangle have?", choices:["2","3","4","5"], answer:1, short:true, visual:"triangle",
+    why:"Count the sides: 1, 2, 3!" },
+  { q:"The short hand points to 4 and the long hand points to 12. What time is it?", choices:["12:00","4:00","4:30","12:04"], answer:1, short:true, visual:"clock",
+    why:"The short hand tells the hour. It points to 4, so it is 4:00." },
+  { q:'Count by 5s: <span class="big">5, 10, 15, ___</span><br>What comes next?', choices:["16","20","25","18"], answer:1, short:true,
+    why:"Count by 5s: 5, 10, 15, 20!" },
+  { q:"What is 10 more than 35?", choices:["36","45","25","350"], answer:1, short:true,
+    why:"Add one more ten. 3 tens becomes 4 tens, so 35 becomes 45." }
+];
+
+
+var READING2 = [
+  { q:'Which word starts with the same sound as “sun”?', choices:["cat","sock","pig","top"], answer:1,
+    why:"Sun and sock both start with the s sound." },
+  { q:'Which word rhymes with “hat”?', choices:["cat","dog","sun","fish"], answer:0,
+    why:"Hat and cat sound the same at the end — at!" },
+  { q:'Which one is the word “and”?', choices:["ant","and","add","end"], answer:1,
+    why:"Look at every letter: a-n-d spells and." },
+  { story:"Ben has a red ball. He kicks the ball. The ball rolls under a tree.", q:"Where does the ball roll?", choices:["under a tree","in a box","on the roof","in the water"], answer:0, wide:true,
+    why:"The story says, “The ball rolls under a tree.”" },
+  { q:"Which sentence is written correctly?", choices:["the dog runs.","The dog runs.","The dog runs","the Dog runs."], answer:1, wide:true,
+    why:"A sentence starts with a capital letter and ends with a period." },
+  { q:'Which word ends with the same sound as “fish”?', choices:["wish","cat","sun","ball"], answer:0,
+    why:"Fish and wish both end with the sh sound." },
+  { q:'Which letter makes the middle sound in “pig”?', choices:["p","i","g","e"], answer:1, short:true,
+    why:"P-i-g. The i is in the middle." },
+  { story:"Mia plants a seed. She waters it every day. Soon a small green plant grows.", q:"Why does Mia water the seed?", choices:["to help it grow","to make it cold","to hide it","to wash it"], answer:0, wide:true,
+    why:"Water helps a seed grow into a plant." },
+  { q:'Which word is the opposite of “big”?', choices:["tall","small","fast","happy"], answer:1,
+    why:"Big and small are opposites." },
+  { q:"Which word has two claps (syllables)?", choices:["cat","apple","sun","fish"], answer:1,
+    why:"Ap-ple — two claps!" }
+];
+
+var MATH2 = [
+  { q:'<span class="big">7 + 5 = ?</span>', choices:["11","12","13","10"], answer:1, short:true,
+    why:"Count on from 7: 8, 9, 10, 11, 12." },
+  { q:'<span class="big">13 − 6 = ?</span>', choices:["6","7","8","19"], answer:1, short:true,
+    why:"Count back from 13: 12, 11, 10, 9, 8, 7." },
+  { q:"What number comes right after 29?", choices:["28","30","39","20"], answer:1, short:true,
+    why:"Count up: 27, 28, 29, 30. A new ten!" },
+  { q:"4 tens and 6 ones makes…", choices:["64","46","406","10"], answer:1, short:true,
+    why:"4 tens is 40, and 6 more makes 46." },
+  { q:"Which number is greater?", choices:["38","83","they are the same","8"], answer:1, wide:true,
+    why:"Look at the tens first. 8 tens is more than 3 tens, so 83 is greater." },
+  { q:"Sam has 9 stickers. He gives 4 to Ana. How many stickers does Sam have left?", choices:["13","5","4","6"], answer:1, short:true,
+    why:"Count back from 9: 8, 7, 6, 5." },
+  { q:'<span class="big">8 + ___ = 15</span><br>What number goes in the blank?', choices:["6","7","8","23"], answer:1, short:true,
+    why:"Count on from 8 to 15: 9, 10, 11, 12, 13, 14, 15. That is 7 more." },
+  { q:"How many sides does a square have?", choices:["3","4","5","6"], answer:1, short:true, visual:"square",
+    why:"Count the sides: 1, 2, 3, 4!" },
+  { q:"The short hand points to 3 and the long hand points to 12. What time is it?", choices:["12 o’clock","3 o’clock","6 o’clock","9 o’clock"], answer:1, visual:"clock3",
+    why:"The short hand tells the hour. It points to 3, so it is 3 o’clock." },
+  { q:'Count by 2s: <span class="big">2, 4, 6, ___</span><br>What comes next?', choices:["7","8","9","10"], answer:1, short:true,
+    why:"Count by 2s: 2, 4, 6, 8!" },
+  { q:"What is 10 less than 47?", choices:["57","37","46","40"], answer:1, short:true,
+    why:"Take away one ten. 4 tens becomes 3 tens, so 47 becomes 37." },
+  { q:"Which number is odd?", choices:["4","6","7","8"], answer:2, short:true,
+    why:"Odd numbers end in 1, 3, 5, 7, or 9." }
+];
+
+var ROUNDS = {
+  1: {
+    reading: READING, math: MATH,
+    readingReview: '<h3>Quick review first!</h3><ul>' +
+      '<li><span><b>Letter sounds:</b> s says “sss,” like <b>sun</b>. sh says “shhh,” like <b>fish</b>.</span></li>' +
+      '<li><span><b>Rhyming words</b> sound the same at the end: <b>cat, hat, bat</b>.</span></li>' +
+      '<li><span><b>Sight words</b> to know fast: <b>the, is, my, she, has</b>.</span></li>' +
+      '<li><span>A sentence starts with a <b>capital letter</b> and ends with a <b>period</b>.</span></li></ul>',
+    mathReview: '<h3>Quick review first!</h3><ul>' +
+      '<li><span><b>Count on:</b> start at the big number, then count up. 7 + 3 → 8, 9, <b>10</b>!</span></li>' +
+      '<li><span><b>Tens and ones:</b> 46 is <b>4 tens</b> and <b>6 ones</b>.</span></li>' +
+      '<li><span><b>Shapes:</b> a triangle has <b>3 sides</b>. A square has <b>4 sides</b>.</span></li>' +
+      '<li><span><b>Count by 5s:</b> 5, 10, 15, 20, 25…</span></li></ul>'
+  },
+  2: {
+    reading: READING2, math: MATH2,
+    readingReview: '<h3>Quick review first!</h3><ul>' +
+      '<li><span>Listen for the <b>first sound</b>, the <b>middle sound</b>, and the <b>last sound</b> in a word.</span></li>' +
+      '<li><span><b>Rhyming words</b> end with the same sound.</span></li>' +
+      '<li><span>Sentences start with a <b>capital letter</b> and end with a <b>period</b>.</span></li></ul>',
+    mathReview: '<h3>Quick review first!</h3><ul>' +
+      '<li><span><b>Count on</b> to add. <b>Count back</b> to subtract.</span></li>' +
+      '<li><span><b>4 tens</b> and <b>6 ones</b> is <b>46</b>.</span></li>' +
+      '<li><span><b>Count by 2s:</b> 2, 4, 6, 8.</span></li></ul>'
+  }
+};
+
+var CHEERS = ["Yes! You got it!","Great job, Ella!","That’s right!","Super work!","You did it!","Wonderful!"];
+var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z" fill="#f5b921" stroke="#d99a06" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+var TOTAL = READING2.length + MATH2.length;
+var currentRound = 2;
+var states = { 1:{ reading:{}, math:{} }, 2:{ reading:{}, math:{} } };
+function roundData(){ return ROUNDS[currentRound]; }
+
+function visualSVG(kind){
+  if(kind === "triangle"){
+    return '<div class="visual"><svg viewBox="0 0 160 160" role="img" aria-label="A triangle">' +
+      '<path d="M80 22 L142 132 L18 132 Z" fill="#e3f2fb" stroke="#1479b8" stroke-width="7" stroke-linejoin="round"/></svg></div>';
+  }
+  if(kind === "square"){
+    return '<div class="visual"><svg viewBox="0 0 160 160" role="img" aria-label="A square">' +
+      '<rect x="28" y="28" width="104" height="104" rx="4" fill="#e3f2fb" stroke="#1479b8" stroke-width="7"/></svg></div>';
+  }
+  if(kind === "clock" || kind === "clock3"){
+    var hour = kind === "clock3" ? 3 : 4;
+    var ha = (hour*30 - 90) * Math.PI/180;
+    var hx = 80 + 38*Math.cos(ha), hy = 80 + 38*Math.sin(ha);
+    var nums = "", ticks = "";
+    for(var i=1;i<=12;i++){
+      var a = (i*30 - 90) * Math.PI/180;
+      var x = 80 + 56*Math.cos(a), y = 80 + 56*Math.sin(a);
+      nums += '<text x="'+x.toFixed(1)+'" y="'+(y+6).toFixed(1)+'" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="17" font-weight="800" fill="currentColor">'+i+'</text>';
+    }
+    return '<div class="visual"><svg viewBox="0 0 160 160" role="img" aria-label="A clock showing '+hour+' o’clock">' +
+      '<circle cx="80" cy="80" r="74" fill="var(--choice)" stroke="#1479b8" stroke-width="7"/>' + ticks + nums +
+      '<line x1="80" y1="80" x2="80" y2="26" stroke="#1479b8" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="80" y1="80" x2="'+hx.toFixed(1)+'" y2="'+hy.toFixed(1)+'" stroke="#e85d4a" stroke-width="9" stroke-linecap="round"/>' +
+      '<circle cx="80" cy="80" r="8" fill="#18334d"/></svg></div>';
+  }
+  return "";
+}
+
+function buildSection(list, key, mountId){
+  var state = states[currentRound];
+  var mount = document.getElementById(mountId);
+  mount.innerHTML = "";
+  list.forEach(function(item, qi){
+    var card = document.createElement("article");
+    card.className = "q";
+    var letters = ["A","B","C","D"];
+    var html = '<div class="q-top"><div class="q-num">'+(qi+1)+'</div>' +
+      '<span style="font-weight:900;color:var(--muted);font-size:16px">Question '+(qi+1)+' of '+list.length+'</span>' +
+      '<span class="q-star">'+STAR+'</span></div>';
+    if(item.story) html += '<p class="story">'+item.story+'</p>';
+    html += '<p class="q-text">'+item.q+'</p>';
+    if(item.visual) html += visualSVG(item.visual);
+    html += '<div class="choices'+(item.wide?" wide":"")+(item.short?" short":"")+'">';
+    item.choices.forEach(function(c, ci){
+      html += '<button type="button" class="choice" data-ci="'+ci+'"><span class="letter">'+letters[ci]+'</span><span>'+c+'</span></button>';
+    });
+    html += '</div><div class="feedback" aria-live="polite"></div>';
+    card.innerHTML = html;
+
+    var buttons = card.querySelectorAll(".choice");
+    function applyAnswer(picked){
+      var right = picked === item.answer;
+      buttons.forEach(function(b, bi){
+        b.disabled = true;
+        if(bi === item.answer) b.classList.add("correct");
+        else if(bi === picked) b.classList.add("picked-wrong");
+      });
+      if(right) card.classList.add("got-it");
+      var fb = card.querySelector(".feedback");
+      fb.className = "feedback show " + (right ? "yay" : "try");
+      fb.innerHTML = right
+        ? '<span class="head">★ ' + CHEERS[(qi + (key==="math"?3:0)) % CHEERS.length] + '</span>' + item.why
+        : '<span class="head">Good try, Ella!</span>The answer is <b>' + item.choices[item.answer] + '</b>. ' + item.why;
+    }
+    buttons.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(state[key][qi] !== undefined) return;
+        var picked = Number(btn.getAttribute("data-ci"));
+        state[key][qi] = picked;
+        applyAnswer(picked);
+        update();
+      });
+    });
+    if(state[key][qi] !== undefined) applyAnswer(state[key][qi]);
+    mount.appendChild(card);
+  });
+}
+
+function countDone(obj){ return Object.keys(obj).length; }
+function countRight(list, obj){
+  var n = 0;
+  Object.keys(obj).forEach(function(k){ if(obj[k] === list[k].answer) n++; });
+  return n;
+}
+
+function update(){
+  var data = roundData();
+  var state = states[currentRound];
+  TOTAL = data.reading.length + data.math.length;
+  var rRight = countRight(data.reading, state.reading), mRight = countRight(data.math, state.math);
+  var done = countDone(state.reading) + countDone(state.math);
+  var stars = rRight + mRight;
+  document.getElementById("starCount").textContent = stars;
+  document.getElementById("answered").textContent = done + " of " + TOTAL + " done";
+  document.getElementById("fill").style.width = (TOTAL ? (done/TOTAL*100) : 0) + "%";
+  document.getElementById("track").setAttribute("aria-valuemax", TOTAL);
+  document.getElementById("track").setAttribute("aria-valuenow", done);
+  document.getElementById("readingScore").textContent = rRight + " / " + data.reading.length;
+  document.getElementById("mathScore").textContent = mRight + " / " + data.math.length;
+
+  var row = document.getElementById("starRow");
+  row.innerHTML = "";
+  for(var i=0;i<TOTAL;i++){
+    var s = document.createElement("span");
+    s.innerHTML = STAR;
+    if(i < stars) s.firstChild.setAttribute("class","on");
+    row.appendChild(s.firstChild);
+  }
+
+  var title = document.getElementById("finishTitle");
+  var big = document.getElementById("scoreBig");
+  var msg = document.getElementById("finishMsg");
+  if(done === 0){
+    title.textContent = "Your stars";
+    big.textContent = "0 stars so far";
+    msg.textContent = "Answer the questions and watch your stars light up, Ella!";
+  } else if(done < TOTAL){
+    title.textContent = "Keep going, Ella!";
+    big.textContent = stars + (stars===1 ? " star" : " stars") + " so far";
+    msg.textContent = "You have done " + done + " of " + TOTAL + " questions. You are doing great!";
+  } else {
+    title.textContent = stars === TOTAL ? "Wow, Ella! Every star!" : "You did it, Ella!";
+    big.textContent = stars + " out of " + TOTAL + " stars";
+    msg.textContent = stars >= 18
+      ? "Amazing work! You read, you thought, and you shone like a lighthouse."
+      : stars >= 12
+        ? "Great practice! Look at the yellow boxes to see the tricks, then try again."
+        : "Good, brave work! Read the yellow boxes with a grown-up, then try again. You will get more stars!";
+  }
+}
+
+function renderRound(){
+  var data = roundData();
+  [1,2].forEach(function(r){
+    var btn = document.getElementById("round" + r + "Btn");
+    var on = r === currentRound;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.getElementById("readingReview").innerHTML = data.readingReview;
+  document.getElementById("mathReview").innerHTML = data.mathReview;
+  buildSection(data.reading, "reading", "readingQs");
+  buildSection(data.math, "math", "mathQs");
+  update();
+}
+
+[1,2].forEach(function(r){
+  document.getElementById("round" + r + "Btn").addEventListener("click", function(){
+    if(currentRound === r) return;
+    currentRound = r;
+    renderRound();
+  });
+});
+
+document.getElementById("againBtn").addEventListener("click", function(){
+  states[currentRound] = { reading:{}, math:{} };
+  renderRound();
+  document.getElementById("reading").scrollIntoView({behavior:"smooth"});
+});
+
+renderRound();
+</script>
+</body>
+</html>
