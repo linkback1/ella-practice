@@ -57,14 +57,14 @@
   /* ---------- round toggle ---------- */
   .round-picker{margin:20px 0 4px}
   .round-label{font-family:"Baloo 2",sans-serif;font-size:24px;font-weight:800;margin:0 4px 10px}
-  .round-toggle{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .round-toggle{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
   .round-btn{
     appearance:none;cursor:pointer;color:var(--ink);background:var(--card);
     border:3px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
-    font-family:"Baloo 2",sans-serif;font-size:28px;font-weight:800;line-height:1.1;
-    padding:16px 10px;min-height:78px;
+    font-family:"Baloo 2",sans-serif;font-size:clamp(20px,5.5vw,28px);font-weight:800;line-height:1.1;
+    padding:16px 6px;min-height:82px;
   }
-  .round-btn small{display:block;font-family:"Nunito",sans-serif;font-size:15px;font-weight:900;color:var(--muted);margin-top:2px}
+  .round-btn small{display:block;font-family:"Nunito",sans-serif;font-size:14px;font-weight:900;color:var(--muted);margin-top:2px}
   .round-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
   .round-btn.active small{color:#dff1fb}
   @media (prefers-color-scheme: dark){ .round-btn.active{color:#12293c} .round-btn.active small{color:#1d425e} }
@@ -223,9 +223,10 @@
 
   <div class="round-picker">
     <div class="round-label">Pick your test</div>
-    <div class="round-toggle" role="group" aria-label="Pick Round 1 or Round 2">
+    <div class="round-toggle" role="group" aria-label="Pick Round 1, Round 2, or Round 3">
       <button type="button" class="round-btn" id="round1Btn" data-round="1" aria-pressed="false">Round 1<small>the first test</small></button>
-      <button type="button" class="round-btn active" id="round2Btn" data-round="2" aria-pressed="true">Round 2<small>the new test</small></button>
+      <button type="button" class="round-btn" id="round2Btn" data-round="2" aria-pressed="false">Round 2<small>the second test</small></button>
+      <button type="button" class="round-btn active" id="round3Btn" data-round="3" aria-pressed="true">Round 3<small>the harder test ★</small></button>
     </div>
   </div>
 
@@ -353,39 +354,39 @@ var MATH = [
 
 
 var READING2 = [
-  { q:'Which word starts with the same sound as “sun”?', choices:["cat","sock","pig","top"], answer:1,
-    why:"Sun and sock both start with the s sound." },
-  { q:'Which word rhymes with “hat”?', choices:["cat","dog","sun","fish"], answer:0,
-    why:"Hat and cat sound the same at the end — at!" },
+  { q:'Which word starts with the same sound as “map”?', choices:["cat","milk","pig","top"], answer:1,
+    why:"Map and milk both start with the m sound." },
+  { q:'Which word rhymes with “bug”?', choices:["hug","dog","sun","fish"], answer:0,
+    why:"Bug and hug sound the same at the end — ug!" },
   { q:'Which one is the word “and”?', choices:["ant","and","add","end"], answer:1,
     why:"Look at every letter: a-n-d spells and." },
   { story:"Ben has a red ball. He kicks the ball. The ball rolls under a tree.", q:"Where does the ball roll?", choices:["under a tree","in a box","on the roof","in the water"], answer:0, wide:true,
     why:"The story says, “The ball rolls under a tree.”" },
-  { q:"Which sentence is written correctly?", choices:["the dog runs.","The dog runs.","The dog runs","the Dog runs."], answer:1, wide:true,
+  { q:"Which sentence is written correctly?", choices:["my cat sleeps.","My cat sleeps.","My cat sleeps","my Cat sleeps."], answer:1, wide:true,
     why:"A sentence starts with a capital letter and ends with a period." },
-  { q:'Which word ends with the same sound as “fish”?', choices:["wish","cat","sun","ball"], answer:0,
-    why:"Fish and wish both end with the sh sound." },
+  { q:'Which word ends with the same sound as “ring”?', choices:["sing","cat","sun","ball"], answer:0,
+    why:"Ring and sing both end with the ng sound." },
   { q:'Which letter makes the middle sound in “pig”?', choices:["p","i","g","e"], answer:1, short:true,
     why:"P-i-g. The i is in the middle." },
   { story:"Mia plants a seed. She waters it every day. Soon a small green plant grows.", q:"Why does Mia water the seed?", choices:["to help it grow","to make it cold","to hide it","to wash it"], answer:0, wide:true,
     why:"Water helps a seed grow into a plant." },
-  { q:'Which word is the opposite of “big”?', choices:["tall","small","fast","happy"], answer:1,
-    why:"Big and small are opposites." },
+  { q:'Which word is the opposite of “hot”?', choices:["warm","cold","fast","happy"], answer:1,
+    why:"Hot and cold are opposites." },
   { q:"Which word has two claps (syllables)?", choices:["cat","apple","sun","fish"], answer:1,
     why:"Ap-ple — two claps!" }
 ];
 
 var MATH2 = [
-  { q:'<span class="big">7 + 5 = ?</span>', choices:["11","12","13","10"], answer:1, short:true,
-    why:"Count on from 7: 8, 9, 10, 11, 12." },
+  { q:'<span class="big">8 + 6 = ?</span>', choices:["13","14","15","12"], answer:1, short:true,
+    why:"Count on from 8: 9, 10, 11, 12, 13, 14." },
   { q:'<span class="big">13 − 6 = ?</span>', choices:["6","7","8","19"], answer:1, short:true,
     why:"Count back from 13: 12, 11, 10, 9, 8, 7." },
-  { q:"What number comes right after 29?", choices:["28","30","39","20"], answer:1, short:true,
-    why:"Count up: 27, 28, 29, 30. A new ten!" },
-  { q:"4 tens and 6 ones makes…", choices:["64","46","406","10"], answer:1, short:true,
-    why:"4 tens is 40, and 6 more makes 46." },
-  { q:"Which number is greater?", choices:["38","83","they are the same","8"], answer:1, wide:true,
-    why:"Look at the tens first. 8 tens is more than 3 tens, so 83 is greater." },
+  { q:"What number comes right after 49?", choices:["48","50","59","40"], answer:1, short:true,
+    why:"Count up: 47, 48, 49, 50. A new ten!" },
+  { q:"5 tens and 3 ones makes…", choices:["35","53","503","8"], answer:1, short:true,
+    why:"5 tens is 50, and 3 more makes 53." },
+  { q:"Which number is greater?", choices:["47","74","they are the same","7"], answer:1, wide:true,
+    why:"Look at the tens first. 7 tens is more than 4 tens, so 74 is greater." },
   { q:"Sam has 9 stickers. He gives 4 to Ana. How many stickers does Sam have left?", choices:["13","5","4","6"], answer:1, short:true,
     why:"Count back from 9: 8, 7, 6, 5." },
   { q:'<span class="big">8 + ___ = 15</span><br>What number goes in the blank?', choices:["6","7","8","23"], answer:1, short:true,
@@ -400,6 +401,56 @@ var MATH2 = [
     why:"Take away one ten. 4 tens becomes 3 tens, so 47 becomes 37." },
   { q:"Which number is odd?", choices:["4","6","7","8"], answer:2, short:true,
     why:"Odd numbers end in 1, 3, 5, 7, or 9." }
+];
+
+var READING3 = [
+  { q:'Which word has the “sh” sound?', choices:["sip","ship","tip","lip"], answer:1,
+    why:"S and h work together in ship to say “shhh.”" },
+  { q:'Which word has a long “a” sound?', choices:["cat","cake","cap","can"], answer:1,
+    why:"In cake, the a says its own name: a!" },
+  { story:"Tom put on his raincoat and boots. He grabbed an umbrella.", q:"What is the weather like?", choices:["sunny","snowy","rainy","windy"], answer:2,
+    why:"Raincoat, boots, and umbrella are clues for rain." },
+  { q:'Which word means the same as “happy”?', choices:["glad","sad","mad","tired"], answer:0,
+    why:"Happy and glad mean the same thing." },
+  { q:"Which sentence tells about the past?", choices:["I play outside.","Yesterday we played outside.","Tomorrow we will play.","We are playing now."], answer:1, wide:true,
+    why:"“Yesterday” and “played” tell us it already happened." },
+  { q:'Which word starts with the “st” blend?', choices:["tar","sat","step","art"], answer:2,
+    why:"Step starts with s and t blended together: st-ep." },
+  { story:"The cat hid under the bed when the dog barked loudly.", q:"Why did the cat hide?", choices:["It was hungry.","It was scared.","It was sleepy.","It wanted to play."], answer:1, wide:true,
+    why:"Hiding from a loud bark is a clue that the cat was scared." },
+  { q:"Which word is made of two words put together?", choices:["apple","happy","backpack","pencil"], answer:2,
+    why:"Back + pack = backpack." },
+  { q:'One box, two <span class="big">___</span>', choices:["boxs","boxes","boxies","box"], answer:1,
+    why:"Words that end in x add -es: box, boxes." },
+  { q:"Which word has a silent e that makes the vowel long?", choices:["kit","kid","kite","king"], answer:2,
+    why:"The silent e in kite makes the i say its name." }
+];
+
+var MATH3 = [
+  { q:'<span class="big">34 + 25 = ?</span>', choices:["59","58","69","49"], answer:0, short:true,
+    why:"Tens first: 30 + 20 = 50. Then ones: 4 + 5 = 9. That makes 59." },
+  { q:'<span class="big">58 − 23 = ?</span>', choices:["25","35","45","81"], answer:1, short:true,
+    why:"Tens first: 50 − 20 = 30. Then ones: 8 − 3 = 5. That makes 35." },
+  { q:'<span class="big">27 + 8 = ?</span>', choices:["34","35","36","29"], answer:1, short:true,
+    why:"27 + 3 = 30, then + 5 more = 35." },
+  { q:'<span class="big">42 − 7 = ?</span>', choices:["36","35","34","49"], answer:1, short:true,
+    why:"Count back from 42: 41, 40, 39, 38, 37, 36, 35." },
+  { q:"Which number is between 67 and 69?", choices:["66","68","70","76"], answer:1, short:true,
+    why:"Count up: 67, 68, 69." },
+  { q:'Count by 10s: <span class="big">30, 40, 50, ___</span>', choices:["55","60","51","70"], answer:1, short:true,
+    why:"One more ten after 50 is 60." },
+  { q:"Ella has 3 bags. Each bag has 4 marbles. How many marbles in all?", choices:["7","12","10","34"], answer:1, short:true,
+    why:"4 + 4 + 4 = 12." },
+  { q:"Half of 10 is…", choices:["2","5","10","20"], answer:1, short:true,
+    why:"5 and 5 are two equal parts that make 10." },
+  { q:'<span class="big">15 + 15 = ?</span>', choices:["25","30","20","35"], answer:1, short:true,
+    why:"10 + 10 = 20, and 5 + 5 = 10. That makes 30." },
+  { q:"Which is longer?", choices:["90 centimeters","1 meter","they are the same","9 centimeters"], answer:1, wide:true,
+    why:"1 meter is 100 centimeters, so it is longer than 90." },
+  { q:"Half past 4 is…", choices:["4:00","4:30","5:30","4:15"], answer:1, short:true, visual:"clock430",
+    why:"Half past means 30 minutes after the hour, so half past 4 is 4:30." },
+  { q:'What comes next? <span class="big">5, 10, 15, 20, ___</span>', choices:["21","25","30","22"], answer:1, short:true,
+    why:"The pattern adds 5 each time, so 20 + 5 = 25." }
 ];
 
 var ROUNDS = {
@@ -426,14 +477,26 @@ var ROUNDS = {
       '<li><span><b>Count on</b> to add. <b>Count back</b> to subtract.</span></li>' +
       '<li><span><b>4 tens</b> and <b>6 ones</b> is <b>46</b>.</span></li>' +
       '<li><span><b>Count by 2s:</b> 2, 4, 6, 8.</span></li></ul>'
+  },
+  3: {
+    reading: READING3, math: MATH3,
+    readingReview: '<h3>Quick review first — this one is harder!</h3><ul>' +
+      '<li><span><b>sh, ch, th</b> make <b>one sound</b> together, like <b>ship</b>.</span></li>' +
+      '<li><span>A <b>silent e</b> makes the vowel say its name: <b>kit → kite</b>.</span></li>' +
+      '<li><span>Sometimes the story does not tell you directly — you <b>figure it out from clues</b>.</span></li></ul>',
+    mathReview: '<h3>Quick review first — this one is harder!</h3><ul>' +
+      '<li><span>Add <b>tens first</b>, then ones.</span></li>' +
+      '<li><span>When ones make more than 9, <b>carry a ten</b>.</span></li>' +
+      '<li><span><b>Half</b> means two equal parts.</span></li>' +
+      '<li><span><b>Half past 4</b> is <b>4:30</b>.</span></li></ul>'
   }
 };
 
 var CHEERS = ["Yes! You got it!","Great job, Ella!","That’s right!","Super work!","You did it!","Wonderful!"];
 var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z" fill="#f5b921" stroke="#d99a06" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-var TOTAL = READING2.length + MATH2.length;
-var currentRound = 2;
-var states = { 1:{ reading:{}, math:{} }, 2:{ reading:{}, math:{} } };
+var TOTAL = READING3.length + MATH3.length;
+var currentRound = 3;
+var states = { 1:{ reading:{}, math:{} }, 2:{ reading:{}, math:{} }, 3:{ reading:{}, math:{} } };
 function roundData(){ return ROUNDS[currentRound]; }
 
 function visualSVG(kind){
@@ -445,19 +508,24 @@ function visualSVG(kind){
     return '<div class="visual"><svg viewBox="0 0 160 160" role="img" aria-label="A square">' +
       '<rect x="28" y="28" width="104" height="104" rx="4" fill="#e3f2fb" stroke="#1479b8" stroke-width="7"/></svg></div>';
   }
-  if(kind === "clock" || kind === "clock3"){
+  if(kind === "clock" || kind === "clock3" || kind === "clock430"){
     var hour = kind === "clock3" ? 3 : 4;
-    var ha = (hour*30 - 90) * Math.PI/180;
+    var hourPos = kind === "clock430" ? 4.5 : hour;
+    var ha = (hourPos*30 - 90) * Math.PI/180;
     var hx = 80 + 38*Math.cos(ha), hy = 80 + 38*Math.sin(ha);
+    var minutePos = kind === "clock430" ? 6 : 12;
+    var ma = (minutePos*30 - 90) * Math.PI/180;
+    var mx = 80 + 54*Math.cos(ma), my = 80 + 54*Math.sin(ma);
+    var clockLabel = kind === "clock430" ? "half past 4" : hour + " o’clock";
     var nums = "", ticks = "";
     for(var i=1;i<=12;i++){
       var a = (i*30 - 90) * Math.PI/180;
       var x = 80 + 56*Math.cos(a), y = 80 + 56*Math.sin(a);
       nums += '<text x="'+x.toFixed(1)+'" y="'+(y+6).toFixed(1)+'" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="17" font-weight="800" fill="currentColor">'+i+'</text>';
     }
-    return '<div class="visual"><svg viewBox="0 0 160 160" role="img" aria-label="A clock showing '+hour+' o’clock">' +
+    return '<div class="visual"><svg viewBox="0 0 160 160" role="img" aria-label="A clock showing '+clockLabel+'">' +
       '<circle cx="80" cy="80" r="74" fill="var(--choice)" stroke="#1479b8" stroke-width="7"/>' + ticks + nums +
-      '<line x1="80" y1="80" x2="80" y2="26" stroke="#1479b8" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="80" y1="80" x2="'+mx.toFixed(1)+'" y2="'+my.toFixed(1)+'" stroke="#1479b8" stroke-width="6" stroke-linecap="round"/>' +
       '<line x1="80" y1="80" x2="'+hx.toFixed(1)+'" y2="'+hy.toFixed(1)+'" stroke="#e85d4a" stroke-width="9" stroke-linecap="round"/>' +
       '<circle cx="80" cy="80" r="8" fill="#18334d"/></svg></div>';
   }
@@ -569,7 +637,7 @@ function update(){
 
 function renderRound(){
   var data = roundData();
-  [1,2].forEach(function(r){
+  [1,2,3].forEach(function(r){
     var btn = document.getElementById("round" + r + "Btn");
     var on = r === currentRound;
     btn.classList.toggle("active", on);
@@ -582,7 +650,7 @@ function renderRound(){
   update();
 }
 
-[1,2].forEach(function(r){
+[1,2,3].forEach(function(r){
   document.getElementById("round" + r + "Btn").addEventListener("click", function(){
     if(currentRound === r) return;
     currentRound = r;
